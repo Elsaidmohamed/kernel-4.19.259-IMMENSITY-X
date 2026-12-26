@@ -1,49 +1,42 @@
-# كيرنل 4.19.259-IMMENSITY-X
+# شجرة 4.19.259 الاستوك — Apollo / ROOT252
 
-حزمة إعادة بناء تزايدي لنواة Xiaomi Mi 10T (`apollo`) على MIUI، مبنية على Immensity-X 7.1.0 مع SukiSU Nova.
+مستودع إعادة البناء التزايدي لنواة Xiaomi Mi 10T (`apollo`) على MIUI، بإصدار `4.19.259-IMMENSITY-X` ودمج SukiSU Nova v3.0.0.
 
-## مصدر الأساس والتعديلات
+## الإصدار الكامل
 
-المصدر الأساسي هو [`UtsavBalar1231/kernel_xiaomi_sm8250`](https://github.com/UtsavBalar1231/kernel_xiaomi_sm8250) عند commit `09f811270e07d2e25cbbbb777143c3d828d4e012` (tag `7.1.0`). هذا المستودع يحفظ الكونفج الكامل، وتعديلات المصدر الخاصة بـSukiSU، وملفات SukiSU الجديدة، وسجلات البناء. لم تُنسخ شجرة المصدر upstream كاملة لأنّها متاحة عند commit محدد بالرابط أعلاه.
+[ROOT252 — شجرة 4.19.259 الاستوك](https://github.com/Elsaidmohamed/kernel-4.19.259-IMMENSITY-X/releases/tag/root252-4.19.259-2026-12-26)
 
-## محتويات هذا المستودع
+أصول الإصدار تحتوي على:
 
-- `config/kernel.config`: نسخة كاملة من `out/.config` عند البناء الناجح.
-- `config/root-options.fragment`: خيارات KSU وADB root وKALLSYMS_ALL الأساسية.
-- `patches/tracked-source.patch`: تغييرات الملفات المتتبعة، ومنها وصلات SukiSU اليدوية وإعداد IKCONFIG.
-- `overlay/drivers/kernelsu/`: شجرة SukiSU Nova المضافة للمصدر.
-- `overlay/build-input/`: ملفات مقارنة الإعدادات وملف stock المستخدم في بيانات IKCONFIG.
-- `docs/BUILD_INFO_AR.md`: معلومات البناء وأوامره بالتفصيل.
-- `docs/WARNING_FIX_AR.txt`: شرح تعديل الرسالة التي كانت تظهر عند بدء الجهاز.
-- `logs/`: سجل البناء وسجل مزامنة Kconfig.
+- `شجرة 4.19.259 الاستوك.tar.gz`: لقطة كاملة من شجرة المصدر ومجلد `out/` المحفوظ للبناء التزايدي، بما فيه `out/.config` وملفات البناء الوسيطة، ودليل إعادة البناء العربي. الأرشيف يحتوي مجلدًا داخليًا بالاسم نفسه، ولا يضم بيانات `.git` التاريخية.
+- ZIP التفليش الكامل على قالب AnyKernel3 السابق: يحتوي `kernels/miui/Image` الجديدة مع ملفات MIUI `dtb` و`dtbo.img` وبقية ملفات القالب؛ واستُبدلت صورة MIUI فقط. صور AOSP/AOSPA الأخرى بقيت كما في القالب السابق.
+- `SHA256SUMS_ROOT252_GITHUB.txt` للتحقق من أرشيف الشجرة، وحزمة التفليش، وصورة `Image` الخام.
 
-## ملفات البناء المحفوظة
+## مصدر الشجرة وإعداد الروت
 
-افتح إصدار GitHub Release المسمى `incremental-2026-12-25`. يحتوي على `out-cache-4.19.259-IMMENSITY-X.tar.gz`، وحزمة AnyKernel الجديدة، وحزمة معلومات إعادة البناء. الـcache المضغوط يحتفظ بملفات object حتى يكمل Make البناء تزايديًا.
+الأساس: `UtsavBalar1231/kernel_xiaomi_sm8250` عند commit `09f811270e07d2e25cbbbb777143c3d828d4e012`. مصدر SukiSU Nova داخل `drivers/kernelsu` من commit `5a3ec4145059ed2c4f22c70a16a28a616e104c33`.
 
-ملفات `boot.img` و`dtbo.img` الأصلية ونسخ ZIP القديمة غير مرفوعة. ملف config المستخرج من boot الأصلي موجود بدلًا منها ضمن `overlay/build-input/`.
+إعداد ROOT252 الفعلي محفوظ كاملًا في `out/.config`، ويتضمن KernelSU وADB root وARM64 branch-link وLSM hooks. تبقى `KPM` و`SUSFS` و`Kprobes` وsyscall-table tampering غير مفعّلة. يحتوي الأرشيف كذلك `root-options.fragment` و`ROOT252_BUILD_INFO_AR.md`.
 
-## استعادة البناء التزايدي
+## البناء التزايدي
 
-1. استخدم المصدر عند commit الأساس المذكور أعلاه. لاستعادة المصدر من جديد، انسخه من المستودع upstream إلى المسار `/home/ubuntu/kernel_immensity_apollo`.
-2. طبّق `patches/tracked-source.patch`، ثم انسخ `overlay/drivers/kernelsu/` إلى `drivers/kernelsu/` وملفات `overlay/build-input/` إلى `build-input/`.
-3. نزّل `out-cache-4.19.259-IMMENSITY-X.tar.gz` من الإصدار المذكور، واستخرجه في جذر شجرة المصدر. سيُعاد إنشاء مجلد `out/`.
-4. حافظ على المسار نفسه قدر الإمكان، ولا تشغّل `make clean` أو `make mrproper`.
+بعد فك `شجرة 4.19.259 الاستوك.tar.gz`، ادخل مجلد الشجرة وحافظ على `out/` كما هو. لا تشغّل `make clean` أو `make mrproper`:
 
 ```bash
-cd /home/ubuntu/kernel_immensity_apollo
-make O=out ARCH=arm64 olddefconfig
 make -j6 O=out ARCH=arm64 \
-  CC=clang-14 LD=ld.lld-14 LLVM=-14 \
+  CC=clang-14 HOSTCC=clang-14 HOSTCXX=clang++-14 \
+  LD=ld.lld-14 LLVM=-14 \
   KSU_VERSION=30007 \
   KSU_VERSION_FULL=v3.0.0-sukisu-nova \
   Image
 ```
 
-لو حُذفت الملفات الوسيطة من `out/` أو لم تُستعد، سيصبح البناء كاملًا بدلًا من تزايدي. راجع `docs/BUILD_INFO_AR.md` قبل تغيير الخيارات أو مسار المصدر.
+الناتج المسجل `out/arch/arm64/boot/Image`، وإصداره `4.19.259-IMMENSITY-X`. SHA-256: `20fe7d0da6e4da86bf30d30682204f9f0b9662a9975933ab4d434f7d83d426f9`.
 
-## مواصفات الناتج
+## وصف حالة التجربة
 
-إصدار النواة `4.19.259-IMMENSITY-X`. الإعدادات الأساسية: `CONFIG_KSU=y` و`CONFIG_KSU_FEATURE_ADBROOT=y` و`CONFIG_KALLSYMS=y` و`CONFIG_KALLSYMS_ALL=y` و`CONFIG_DEBUG_KERNEL=y`. يظل KPM وSUSFS متوقفين. ملف `checksums/SHA256SUMS.txt` يتحقق من ملفات إعادة البناء والـoverlay.
+تم دمج وبناء SukiSU Nova v3.0.0 بإعداد ROOT252، وانتهى البناء بنجاح. **بحسب تأكيد المستخدم عن تجربة مرجع ROOT252 على نواة 4.19.259، أقلع الجهاز وعمل الروت دون مشاكل.** الحزمة الحالية أُعيد تغليفها من قالب AnyKernel3 السابق؛ لم تُفلش هذه الحزمة بعد إعادة التغليف في هذه الجلسة.
 
-نجاح البناء لا يعني أن الحزمة اختُبرت على الهاتف؛ لم يتم تفليشها أو التحقق من الروت على الجهاز.
+تنبيه: سكربت AnyKernel3 الموروث يختار payload حسب flavor الروم ويفلش `dtbo.img` الخاص بالـpayload المحدد، مثل الحزمة السابقة؛ استخدمها فقط مع Apollo والـROM المناسب. نجاح البناء وفحص ZIP لا يغنيان عن اختبار الجهاز.
+
+لم تُضف إصلاحات بطارية جديدة؛ تغييرات البطارية الموجودة مسبقًا حُفظت كما هي.
